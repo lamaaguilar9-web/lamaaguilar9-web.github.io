@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
-  <title>Sentinel Fleet — Post-Quantum TLS Readiness &amp; AI Agent Security</title>
-  <meta name="description" content="Post-Quantum TLS Readiness and AI Agent Security for production teams. Aligned with NIST FIPS 203/204/205, NIST IR 8547, OWASP Agentic Top 10 (2026), and OWASP AISVS 1.0." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.sentinelfleet.tech; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <title>Sentinel Fleet — Agentic Guardrails &amp; Post-Quantum Compliance</title>
+  <meta name="description" content="Teams aren't slowing down on AI agents or Web3 — they just need seatbelts and post-quantum compliance. Deterministic transaction lifecycle controls, key/PQC readiness, and permission isolation mapped to BSSC, NIST FIPS 203/204/205 + IR 8547, and OWASP Agentic Top 10 / AISVS." />
   <style>
     :root {
       --bg: #0b0f17;
       --surface: #121824;
+      --surface-alt: #0f1623;
       --border: #1e293b;
       --text: #e2e8f0;
       --muted: #94a3b8;
@@ -39,7 +40,7 @@
       flex-wrap: wrap;
     }
     .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.02em; color: #fff; }
-    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; flex-wrap: wrap; }
     .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--border); }
     .badge {
       display: inline-block;
@@ -52,16 +53,16 @@
       margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
+      font-size: clamp(1.95rem, 3.8vw, 2.9rem);
+      line-height: 1.16;
       color: #fff;
       margin-bottom: 18px;
-      max-width: 820px;
+      max-width: 880px;
     }
     .subtitle {
       font-size: 1.12rem;
       color: var(--muted);
-      max-width: 780px;
+      max-width: 820px;
       margin-bottom: 28px;
     }
     .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -76,10 +77,15 @@
     .btn-secondary { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
     section { padding: 56px 0; border-bottom: 1px solid var(--border); }
     h2 { font-size: 1.65rem; color: #fff; margin-bottom: 12px; }
-    .section-lead { color: var(--muted); margin-bottom: 28px; max-width: 720px; }
+    .section-lead { color: var(--muted); margin-bottom: 28px; max-width: 780px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
     }
     .card {
@@ -91,12 +97,42 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .card h3 { font-size: 1.15rem; color: #fff; margin-bottom: 8px; }
+    .card h3 { font-size: 1.12rem; color: #fff; margin-bottom: 10px; }
+    .card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 10px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+    }
     .price { font-size: 1.6rem; font-weight: 700; color: var(--accent-2); margin-bottom: 12px; }
     .price span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
     .card ul { list-style: none; color: var(--muted); font-size: 0.93rem; }
     .card ul li { margin-bottom: 8px; padding-left: 16px; position: relative; }
     .card ul li::before { content: "•"; color: var(--ok); position: absolute; left: 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: #fff; background: var(--surface-alt); font-weight: 600; }
+    td { color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+    .endpoint-list {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .endpoint-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+    .endpoint-chip strong { display: block; color: #fff; margin-bottom: 4px; }
     .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     .faq-item {
       background: var(--surface);
@@ -117,7 +153,7 @@
       gap: 24px;
       flex-wrap: wrap;
     }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; word-break: break-all; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84rem; word-break: break-word; color: var(--text); }
   </style>
 </head>
 <body>
@@ -125,10 +161,12 @@
     <div class="container nav">
       <div class="brand">Sentinel Fleet</div>
       <nav class="nav-links">
+        <a href="#bssc">BSSC Controls</a>
+        <a href="#standards">NIST &amp; OWASP</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
         <a href="/trust">Trust &amp; Security</a>
-        <a href="mailto:luis.growthhq@gmail.com">Contact</a>
+        <a href="mailto:luis@sentinelfleet.tech">Contact</a>
       </nav>
     </div>
   </header>
@@ -136,14 +174,138 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="badge">PQC Readiness · Agentic Security · Production Engineering</div>
-        <h1>Post-Quantum TLS Readiness &amp; AI Agent Security for Production Teams</h1>
+        <div class="badge">BSSC · NIST FIPS 203/204/205 &amp; IR 8547 · OWASP Agentic Top 10 &amp; AISVS</div>
+        <h1>Teams aren't slowing down on AI agents or Web3 — they just need seatbelts and post-quantum compliance.</h1>
         <p class="subtitle">
-          We help engineering teams inventory cryptography, migrate to hybrid post-quantum TLS, and harden AI agent &amp; MCP toolchains against prompt injection, unauthorized tool execution, and credential leakage—aligned with <strong>NIST FIPS 203/204/205</strong>, <strong>NIST IR 8547</strong>, <strong>OWASP Agentic Top 10 (2026)</strong>, and <strong>OWASP AISVS 1.0 (MCP Security)</strong>.
+          Deterministic transaction lifecycle controls, key/PQC readiness, and permission isolation for autonomous agents—no false immunity promises, just verifiable traceability.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#pricing">View Transparent Pricing</a>
+          <a class="btn btn-primary" href="#standards">Inspect Standards Mapping</a>
+          <a class="btn btn-secondary" href="#pricing">View Transparent Pricing</a>
           <a class="btn btn-secondary" href="/trust">Trust &amp; Disclosure Policy</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="bssc">
+      <div class="container">
+        <h2>BSSC Operational Architecture</h2>
+        <p class="section-lead">
+          Built around Blockchain Security Standards Council (BSSC) deterministic safeguards across agentic MCP pipelines, multi-chain read-only telemetry, and post-quantum transport perimeters.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <span class="tag">Pillar 01 · BSSC Lifecycle</span>
+              <h3>Deterministic Transaction Lifecycle Controls</h3>
+              <p>Pre-execution invariant checks and fail-closed HTTP 402 gating before settlement.</p>
+              <ul>
+                <li>AMM <span class="mono">k = x * y</span> &amp; Decimal(78) ERC-4626 solvency checks</li>
+                <li>Oracle divergence circuit breakers (300 bps default)</li>
+                <li>Non-broadcasting EVM &amp; Solana preflight simulation</li>
+                <li>5-stage ASGI x402 pipeline: zero settlement on <span class="mono">422</span>/<span class="mono">504</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="tag">Pillar 02 · Cryptographic Posture</span>
+              <h3>Key &amp; Post-Quantum Readiness</h3>
+              <p>Zero custody exposure on public telemetry endpoints paired with NIST-standardized PQC.</p>
+              <ul>
+                <li>Zero private keys, mnemonics, or <span class="mono">PAUSER_ROLE</span> in public APIs</li>
+                <li>Hybrid <span class="mono">X25519MLKEM768</span> TLS 1.3 edge perimeter (Sentinel PQC Edge)</li>
+                <li>Composite <span class="mono">Ed25519 + ML-DSA-65</span> attestations over RFC 8785 JCS</li>
+                <li>CycloneDX 1.6 CBOM inventory &amp; SHA-256 verifiable PDF reports</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <span class="tag">Pillar 03 · Agent Containment</span>
+              <h3>Permission Isolation for Autonomous Agents</h3>
+              <p>Least-privilege boundaries isolating MCP tool calls, containers, and trial/paid margins.</p>
+              <ul>
+                <li>26 read-only MCP tools (<span class="mono">readOnlyHint=true</span>) with <span class="mono">extra="forbid"</span></li>
+                <li>Strict x402-only margin isolation across Guardian, Solana, ETH &amp; Arbitrum</li>
+                <li>Egress-zero Docker perimeter (<span class="mono">UID 10101</span>, <span class="mono">ReadonlyRootfs</span>, <span class="mono">CapDrop=ALL</span>)</li>
+                <li>Scoped <span class="mono">X-Trial-Key</span> onboarding (25 calls/key, SHA-256 SQLite WAL)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards">
+      <div class="container">
+        <h2>NIST &amp; OWASP Terminology Mapping</h2>
+        <p class="section-lead">
+          Every Sentinel Fleet control maps directly to published post-quantum and agentic verification baselines—designed for engineering audits, procurement security reviews, and reproducible verification.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Framework / Standard</th>
+                <th>Scope &amp; Control Family</th>
+                <th>Implemented Sentinel Mechanism</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NIST FIPS 203</strong><br /><span class="mono">ML-KEM</span></td>
+                <td>Key-establishment protection against Harvest-Now, Decrypt-Later (HNDL) interception.</td>
+                <td>Strict TLS 1.3 hybrid <span class="mono">X25519MLKEM768</span> (<span class="mono">0x11EC</span>) perimeter enforcement &amp; live ClientHello group probing.</td>
+              </tr>
+              <tr>
+                <td><strong>NIST FIPS 204</strong><br /><span class="mono">ML-DSA-65</span></td>
+                <td>Post-quantum digital signatures with domain context separation.</td>
+                <td>Detached composite <span class="mono">Ed25519 + ML-DSA-65</span> attestations (<span class="mono">ctx="sentinel-fleet-attestation-v1"</span>) verified via startup NIST ACVP KAT.</td>
+              </tr>
+              <tr>
+                <td><strong>NIST FIPS 205</strong><br /><span class="mono">SLH-DSA</span></td>
+                <td>Stateless hash-based signatures for long-lived trust anchors.</td>
+                <td>Inventory classification and long-horizon signature migration readiness tracking inside CycloneDX 1.6 CBOM audits.</td>
+              </tr>
+              <tr>
+                <td><strong>NIST IR 8547</strong><br /><span class="mono">Transition to PQC</span></td>
+                <td>Cryptographic discovery, CBOM governance, and 2030/2035 classical deprecation planning.</td>
+                <td>Automated TLS 1.3 + repository primitive scanning (<span class="mono">sentinel_cbom_tls_scanner.py</span>) outputting signed JSON + PDF roadmaps.</td>
+              </tr>
+              <tr>
+                <td><strong>OWASP Agentic Top 10</strong><br /><span class="mono">2026 Edition</span></td>
+                <td>Prompt/Goal Hijack, Excessive Agency, Tool Misuse, Credential Leakage, Cascading Failures.</td>
+                <td>Read-only tool contracts, non-custodial zero-secret guards, fail-closed schema validation, and pre-execution invariant circuit breakers.</td>
+              </tr>
+              <tr>
+                <td><strong>OWASP AISVS 1.0</strong><br /><span class="mono">AI &amp; MCP Security</span></td>
+                <td>MCP server boundary enforcement, input bounds, quota control, and auditable telemetry.</td>
+                <td>Pure ASGI 64 KB body / 32 KB header caps, per-key rate limits (<span class="mono">429</span>), zero-PII logging, and <span class="mono">_meta.pqc_attestation</span> proofs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="endpoint-list">
+          <div class="endpoint-chip">
+            <strong>Base Universal Gateway (:5061)</strong>
+            <span class="mono">https://api.sentinelfleet.tech</span>
+          </div>
+          <div class="endpoint-chip">
+            <strong>Sentinel Guardian (:5062)</strong>
+            <span class="mono">https://guardian.sentinelfleet.tech</span>
+          </div>
+          <div class="endpoint-chip">
+            <strong>Solana Guard (:5063)</strong>
+            <span class="mono">https://solana.sentinelfleet.tech</span>
+          </div>
+          <div class="endpoint-chip">
+            <strong>Ethereum &amp; Arbitrum (:5064/:5065)</strong>
+            <span class="mono">eth / arb.sentinelfleet.tech</span>
+          </div>
         </div>
       </div>
     </section>
@@ -151,30 +313,30 @@
     <section id="pricing">
       <div class="container">
         <h2>Transparent Pricing</h2>
-        <p class="section-lead">Clear scope, fixed deliverables, and predictable engagement terms.</p>
+        <p class="section-lead">Clear scope, fixed deliverables, and autonomous per-call or fixed-scope engagements.</p>
         <div class="grid">
           <div class="card">
             <div>
               <h3>PQC Audit + CBOM</h3>
               <div class="price">$750 <span>one-time</span></div>
               <ul>
-                <li>Cryptographic Bill of Materials (CBOM)</li>
-                <li>TLS, key-exchange &amp; cipher inventory</li>
+                <li>CycloneDX 1.6 Cryptographic Bill of Materials</li>
+                <li>TLS 1.3, key-exchange &amp; cipher posture scan</li>
                 <li>NIST FIPS 203/204/205 &amp; IR 8547 gap report</li>
-                <li>Prioritized remediation roadmap</li>
+                <li>SHA-256 verifiable PDF remediation roadmap</li>
               </ul>
             </div>
           </div>
 
           <div class="card">
             <div>
-              <h3>Hybrid TLS Migration</h3>
+              <h3>Sentinel PQC Edge</h3>
               <div class="price">$2,000 <span>fixed scope</span></div>
               <ul>
-                <li>X25519MLKEM768 hybrid TLS rollout</li>
-                <li>Nginx / Envoy / edge config hardening</li>
-                <li>Staged rollout &amp; rollback verification</li>
-                <li>Post-migration validation report</li>
+                <li>Isolated <span class="mono">X25519MLKEM768</span> + <span class="mono">ML-DSA-65</span> Docker edge</li>
+                <li>Non-root, read-only, egress-zero hardening</li>
+                <li>Lightweight TLS PQC + PDF audit cron</li>
+                <li>6-point wire, stress, Trivy &amp; fail-closed verification</li>
               </ul>
             </div>
           </div>
@@ -187,7 +349,7 @@
                 <li>Runtime guardrails for solo builders</li>
                 <li>MCP tool-call &amp; secret-leakage filtering</li>
                 <li>OWASP Agentic Top 10 &amp; AISVS 1.0 checks</li>
-                <li>Self-hosted or managed gateway</li>
+                <li><span class="mono">X-Trial-Key</span> (25 calls) &amp; <span class="mono">x402</span> USDC ready</li>
               </ul>
             </div>
           </div>
@@ -199,8 +361,8 @@
               <ul>
                 <li>Selective 7-day pilot available</li>
                 <li>$500 one-time onboarding &amp; setup</li>
-                <li>Team policy controls &amp; audit logs</li>
-                <li>Dedicated MCP &amp; agentic boundary rules</li>
+                <li>Team policy controls &amp; signed audit logs</li>
+                <li>Dedicated MCP &amp; BSSC boundary rules</li>
               </ul>
             </div>
           </div>
@@ -214,19 +376,19 @@
         <div class="faq-grid">
           <div class="faq-item">
             <h3>What does the $750 PQC Audit + CBOM deliver?</h3>
-            <p>You receive a complete Cryptographic Bill of Materials (CBOM) covering TLS endpoints, certificates, and key-exchange algorithms, plus a prioritized remediation plan aligned with NIST FIPS 203/204/205 and NIST IR 8547.</p>
+            <p>You receive a CycloneDX 1.6 Cryptographic Bill of Materials covering TLS endpoints, certificates, and key-exchange primitives, plus a prioritized remediation plan aligned with NIST FIPS 203/204/205 and NIST IR 8547.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do teams evaluate the MCP Gateway before wiring x402 USDC?</h3>
+            <p>Request a scoped <span class="mono">X-Trial-Key</span> (25 free calls) for the 4 Base Gateway tools via <a href="mailto:luis@sentinelfleet.tech">luis@sentinelfleet.tech</a>. Calls without a key return standard HTTP 402 with <span class="mono">Cache-Control: no-store</span> and Bazaar metadata.</p>
           </div>
           <div class="faq-item">
             <h3>How is private source code handled?</h3>
-            <p>All private repositories and configurations are reviewed strictly under NDA and written authorization. Artifacts are purged within 30 days of engagement completion unless otherwise agreed in writing.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How is Otari Shield deployed?</h3>
-            <p>Otari Shield runs as a lightweight proxy/gateway in front of your AI agents and MCP servers, enforcing OWASP Agentic Top 10 (2026) and OWASP AISVS 1.0 controls with staged rollout and rollback procedures.</p>
+            <p>Private repositories and configurations are reviewed strictly under NDA and written authorization. Zero-secret scanners exclude <span class="mono">.env</span>, <span class="mono">*.key</span>, <span class="mono">*.pem</span>, and keypair files, and artifacts are purged within 30 days of completion.</p>
           </div>
           <div class="faq-item">
             <h3>What payment methods are accepted?</h3>
-            <p>We accept standard corporate Invoices with W-8BEN documentation or USDC settled directly to our institutional treasury.</p>
+            <p>Standard corporate invoices with W-8BEN documentation for fixed-scope engagements, or autonomous USDC settlement on Base Mainnet (Chain 8453) via <span class="mono">x402</span>.</p>
           </div>
         </div>
       </div>
@@ -237,8 +399,8 @@
     <div class="container footer-grid">
       <div>
         <strong>Sentinel Fleet Technologies</strong><br />
-        <span>Contact: <a href="mailto:luis.growthhq@gmail.com">luis.growthhq@gmail.com</a></span><br />
-        <span>Billing: Corporate Invoice (W-8BEN) · USDC</span>
+        <span>Contact: <a href="mailto:luis@sentinelfleet.tech">luis@sentinelfleet.tech</a> · Security: <a href="mailto:security@sentinelfleet.tech">security@sentinelfleet.tech</a></span><br />
+        <span>Billing: Corporate Invoice (W-8BEN) · Base USDC (<span class="mono">x402</span>)</span>
       </div>
       <div>
         <strong>Trust &amp; Compliance</strong><br />
@@ -246,8 +408,8 @@
         <a href="/.well-known/security.txt">security.txt</a>
       </div>
       <div>
-        <strong>Web3 Integrations</strong><br />
-        <span>Olas · ERC-8004 · Virtuals</span>
+        <strong>Agent &amp; Web3 Registries</strong><br />
+        <span>MCP · x402 Bazaar · Olas #777 · ERC-8004 #1176109</span>
       </div>
     </div>
   </footer>
