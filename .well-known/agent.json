@@ -19,7 +19,7 @@
       "chain_id": 8453,
       "service_id": 777,
       "state": "DEPLOYED",
-      "multisig_safe": "0x680C4D7B6C729f87155dB1AF4F87BD17E1626D7F"
+      "multisig_safe": "0x5236AB695CFF69D48b4B4bD5d838E8450BE11525"
     },
     "operator_wallet": "0xF8698CAE71B480E9e5D4ACc9aFbCFac846fEF314"
   },
