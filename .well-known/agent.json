@@ -21,6 +21,14 @@
       "state": "DEPLOYED",
       "multisig_safe": "0x5236AB695CFF69D48b4B4bD5d838E8450BE11525"
     },
+    "erc8021": {
+      "chain_id": 8453,
+      "builder_code": "bc_26g0uavi",
+      "schema_id": "0x00",
+      "erc_marker": "0x80218021802180218021802180218021",
+      "data_suffix": "0x62635f32366730756176690b0080218021802180218021802180218021",
+      "wallet_address": "0x5236AB695CFF69D48b4B4bD5d838E8450BE11525"
+    },
     "operator_wallet": "0xF8698CAE71B480E9e5D4ACc9aFbCFac846fEF314"
   },
   "capabilities": [
